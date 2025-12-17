@@ -1,0 +1,37 @@
+# User-requested ignores
+paper/
+list_models.py
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Package installation artifacts
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Testing and Code Quality
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Environment Variables
+.env
+.env.local

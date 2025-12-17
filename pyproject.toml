@@ -1,0 +1,55 @@
+[project]
+name = "discipl"
+version = "0.1.0"
+description = "DISCIPL: Distributional Constraints by Inference Programming with Language Models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "DISCIPL Team" }
+]
+keywords = ["llm", "constrained-generation", "smc", "inference", "language-models"]
+
+dependencies = [
+    "google-genai>=1.0.0",         # Google GenAI SDK (new)
+    "transformers>=4.40.0",        # Gemma model loading
+    "torch>=2.0.0",                # PyTorch
+    "accelerate",                  # Device mapping
+    "numpy>=1.24.0",               # Numerical operations
+    "pydantic>=2.0",               # Configuration management
+    "pyyaml>=6.0",                 # Config files
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+]
+vllm = [
+    "vllm>=0.6.0",                 # vLLM for production follower serving
+]
+openai = [
+    "openai>=1.0",                 # GPT-4o alternative planner
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "W"]
